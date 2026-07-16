@@ -165,6 +165,8 @@ export function SculptShell({ spokes, rings, oculus, radius, onStats, resetNonce
     statsClock.current += delta;
     if (statsClock.current > 0.16) {
       statsClock.current = 0;
+      // eslint-disable-next-line no-console
+      console.log('[PROBE] stats tick', JSON.stringify(shellStats(s)), 'fps', fps.current);
       onStats(shellStats(s), fps.current);
     }
   });
