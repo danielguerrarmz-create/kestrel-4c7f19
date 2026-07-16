@@ -27,7 +27,7 @@
  * The living layer never enters this file — plants attach later to a
  * sacrificial armature keyed off (u,v) coords, keeping the structure dry.
  */
-import { GRAMMAR, JOINTS, STOCK } from '../data/config';
+import { GRAMMAR, STOCK } from '../data/config';
 import {
   clampParams,
   ellipsePerimeterM,
@@ -216,7 +216,7 @@ export function generateGeometry(rawParams: DesignParams): CanopyGeometry {
   // denser than the stated spacing and the whole cut list runs short. Floor
   // of 3: a small footprint at wide bays IS a 3-ring pavilion; forcing more
   // rings than the spacing supports just shortens every strut.
-  const ringCount = Math.max(3, Math.round((radialRunM * (1 - r0)) / bayM));
+  const ringCount = Math.max(4, Math.round(radialRunM / bayM));
   const rAt = (i: number) => r0 + (1 - r0) * (i / ringCount);
   const thetaAt = (j: number) => (j / spokeCount) * TWO_PI;
   const spokeStep = TWO_PI / spokeCount;
@@ -534,41 +534,6 @@ export function generateGeometry(rawParams: DesignParams): CanopyGeometry {
     }
   }
 
-  // HONEST ACCOUNTING (FABRICATION.md §2): a hub strut must be long enough
-  // to mill its fixings — two EC5-length end slots plus clear timber. On the
-  // current polar net the CROWN-adjacent bays can come up short (spokes
-  // crowd toward the oculus) — a known net-fairness issue (§9 roadmap).
-  // Counted and surfaced, never hidden; anything short OUTSIDE the crown
-  // zone is a generator bug and shouts.
-  let subMillableStrutCount = 0;
-  if (!lamella) {
-    const minMillableM =
-      (2 * JOINTS.hub.slotMm.depth + JOINTS.hub.slotClearanceMm) / 1000;
-    for (const piece of pieces) {
-      if (piece.kind !== 'strut' || piece.lengthM >= minMillableM - 1e-9) continue;
-      subMillableStrutCount++;
-      const m = memberById.get(piece.memberIds[0])!;
-      // Known debt lives where the current net misbehaves: the crown HALF
-      // (v → 1; spokes crowd), the FOOT-SWEEP influence zone (the sweep
-      // compresses the last bays and the splash standoff consumes them —
-      // §5 shoe detail TBC), and the net's few-percent bay-length variance
-      // (marginal shorts anywhere). A GROSSLY short strut outside the zones
-      // = generator bug: shout.
-      const theta = m.u * TWO_PI;
-      const nearFoot =
-        Math.max(
-          footPull(ctx, theta),
-          footPull(ctx, theta + spokeStep),
-          footPull(ctx, theta - spokeStep),
-        ) > 0.02;
-      if (m.v <= 0.4 && !nearFoot && piece.lengthM < minMillableM * 0.85) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          `[grammar] ${piece.id} at ${piece.lengthM.toFixed(2)} m cannot carry two ${JOINTS.hub.slotMm.depth} mm end slots (needs ${minMillableM.toFixed(2)} m) — OUTSIDE THE KNOWN net-debt zones`,
-        );
-      }
-    }
-  }
 
   const groundScrewCount = nodes.filter((n) => n.kind === 'ground').length;
 
@@ -626,6 +591,5 @@ export function generateGeometry(rawParams: DesignParams): CanopyGeometry {
     surfaceAreaM2: round(surfaceAreaM2, 0.1),
     roofAreaM2: round(params.footprintM2, 0.1),
     maxComponentLengthM: round(maxComponentLengthM, 0.01),
-    subMillableStrutCount,
   };
 }

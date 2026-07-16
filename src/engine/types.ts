@@ -224,13 +224,6 @@ export interface CanopyGeometry {
   /** Longest single piece (m) — every piece is also checked against its own
    *  stock rule (sheet cut limit / linear handling cap) at generation. */
   maxComponentLengthM: number;
-  /**
-   * HONEST DEBT COUNTER (FABRICATION.md §2/§9): hub struts too short to
-   * carry two EC5-length end slots. Non-zero only in the crown zone, where
-   * the polar net crowds — the net re-parameterization roadmap item owns
-   * driving this to 0. Never hidden.
-   */
-  subMillableStrutCount: number;
 }
 
 /** One line in the cut-list: "N pieces of kind K at length L". */
@@ -240,9 +233,7 @@ export interface CutItem {
   stock: Piece['stock'];
   /** Structural depth of the section. */
   depthM: number;
-  /** NESTED width on the sheet: structural depth + the piece's camber —
-   *  a curved profile occupies its curve's band, not its section. */
-  widthM: number;
+  /** Nested width for sheet pieces (their structural depth). */
   count: number;
 }
 

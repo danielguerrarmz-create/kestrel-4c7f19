@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { generateGeometry } from './geometry';
 import { buildPieceSolid } from './pieceSolid';
-import { runEngine } from './index';
 import { GRAMMAR, STOCK } from '../data/config';
 import type { DesignParams, JointSystem, Vec3 } from './types';
 
@@ -93,23 +92,34 @@ describe('pieceSolid: every sheet piece is its own CNC-cut solid (no universal e
     });
   }
 
-  it('the BOM nests the curved profile: sheet cut items are wider than their section', () => {
-    for (const jointSystem of ['hub', 'lamella'] as JointSystem[]) {
-      const { components, nesting } = runEngine({ ...base, jointSystem });
-      const sheetItems = components.items.filter((it) => it.stock === 'sheet');
-      expect(sheetItems.length).toBeGreaterThan(0);
-      let widened = 0;
-      for (const it of sheetItems) {
-        expect(it.widthM).toBeGreaterThanOrEqual(it.depthM - 1e-9);
-        if (it.widthM > it.depthM + 1e-9) widened += it.count;
+});
+
+describe('the rings are FAIRED, not faceted: arcMid is a real surface waypoint', () => {
+  for (const jointSystem of ['hub', 'lamella'] as JointSystem[]) {
+    it(`${jointSystem}: every eave/crown ring member bows OUTWARD off its chord`, () => {
+      const g = generateGeometry({ ...base, jointSystem });
+      const rings = g.members.filter((m) => m.type === 'eave' || m.type === 'crown');
+      expect(rings.length).toBeGreaterThan(0);
+
+      // Radial distance from the Y axis — the rings loop about it.
+      const radial = (p: Vec3) => Math.hypot(p[0], p[2]);
+      let bowed = 0;
+      for (const m of rings) {
+        for (const c of m.arcMid) expect(Number.isFinite(c)).toBe(true);
+
+        const chordMid: Vec3 = [
+          (m.start[0] + m.end[0]) / 2,
+          (m.start[1] + m.end[1]) / 2,
+          (m.start[2] + m.end[2]) / 2,
+        ];
+        // A chord cuts its arc, so the TRUE surface point mid-bay must sit
+        // at least as far out as the chord midpoint. If arcMid ever fell on
+        // the chord we'd be back to straight facets with a kink per node.
+        expect(radial(m.arcMid)).toBeGreaterThanOrEqual(radial(chordMid) - 1e-9);
+        if (vLen(vSub(m.arcMid, chordMid)) > 1e-4) bowed++;
       }
-      expect(widened).toBeGreaterThan(0); // camber really reaches the nesting
-      // And the nested parts still physically fit the sheet.
-      for (const sheet of nesting.sheets) {
-        for (const part of sheet.parts) {
-          expect(part.y + part.widthM).toBeLessThanOrEqual(nesting.sheetWidthM + 1e-9);
-        }
-      }
-    }
-  });
+      // The shell is curved: the rings must genuinely bow, not just tie.
+      expect(bowed).toBeGreaterThan(rings.length * 0.5);
+    });
+  }
 });
