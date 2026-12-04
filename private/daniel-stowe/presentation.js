@@ -55,10 +55,14 @@ export function presentation(route) {
     .closing { background: #223129; color: #fffdf3; }
     .closing h2 { max-width: 20ch; padding: clamp(2rem, 6vw, 6rem) clamp(1.35rem, 5vw, 5rem); }
     .closing img { height: auto; }
-    footer { display: flex; justify-content: center; align-items: center; gap: clamp(1.5rem, 7vw, 7rem);
-      padding: clamp(2.75rem, 8vw, 7rem) 1.35rem; background: #223129; }
-    footer img { width: clamp(4.5rem, 13vw, 9rem); height: auto; }
-    footer .bower-logo { width: clamp(7.25rem, 23vw, 16rem); filter: brightness(0) invert(1); }
+    footer { padding: clamp(3rem, 8vw, 7rem) 1.35rem; background: #223129; color: #fffdf3; text-align: center; }
+    .partner-logos { --stowe-width: clamp(3.5rem, 9vw, 6rem); display: flex; justify-content: center;
+      align-items: center; gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: clamp(2.25rem, 5vw, 4rem); }
+    .partner-logos img { width: var(--stowe-width); height: auto; }
+    .partner-logos .bower-logo { width: calc(2 * var(--stowe-width)); filter: brightness(0) invert(1); }
+    .footer-cta { display: inline-block; margin-top: 1.4rem; padding: .65rem 1rem; border: 1px solid #fffdf3a6;
+      text-decoration: none; }
+    .footer-cta:hover { background: #fffdf3; color: #223129; }
     @media (max-width: 640px) {
       .cover img { object-position: 46% center; }
       .scales .wide img { aspect-ratio: 1.15; }
@@ -102,8 +106,12 @@ export function presentation(route) {
     </section>
   </main>
   <footer>
-    <img class="bower-logo" src="/assets/brand/bower-logo-evergreen-horizontal-transparent.png" alt="Bower" loading="lazy">
-    ${photo('stowe-logo')}
+    <div class="partner-logos">
+      <img class="bower-logo" src="/assets/brand/bower-logo-evergreen-horizontal-transparent.png" alt="Bower" loading="lazy">
+      ${photo('stowe-logo')}
+    </div>
+    <h2>What starts at Stowe?</h2>
+    <a class="footer-cta" href="mailto:contact@bowerbuild.org?subject=Daniel%20Stowe%20Conservancy">Let’s build it together</a>
   </footer>
 </body>
 </html>`;
