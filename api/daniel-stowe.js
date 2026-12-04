@@ -1,6 +1,7 @@
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { parseEnv } from 'node:util';
 import { presentation, presentationImages } from '../private/daniel-stowe/presentation.js';
 
 const route = '/daniel-stowe';
@@ -66,6 +67,36 @@ function passwordForm(error = '') {
     </form>`);
 }
 
+async function capturePageview() {
+  if (process.env.VERCEL_ENV !== 'production') return;
+
+  try {
+    // Use the site's existing public ingestion settings for this standalone page.
+    const settings = parseEnv(await readFile(join(process.cwd(), '.env'), 'utf8'));
+    const response = await fetch(new URL('/i/v0/e/', settings.VITE_POSTHOG_HOST), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        api_key: settings.VITE_POSTHOG_KEY,
+        event: '$pageview',
+        distinct_id: randomUUID(),
+        properties: {
+          route,
+          path: route,
+          $pathname: route,
+          $current_url: `https://bowerbuild.org${route}`,
+          $process_person_profile: false,
+          $geoip_disable: true,
+        },
+      }),
+      signal: AbortSignal.timeout(1000),
+    });
+    if (!response.ok) console.warn(`Daniel Stowe PostHog capture returned ${response.status}`);
+  } catch {
+    console.warn('Daniel Stowe PostHog capture failed');
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
@@ -112,5 +143,7 @@ export default async function handler(req, res) {
     return res.end(await readFile(join(process.cwd(), 'private', 'daniel-stowe', `${image}.webp`)));
   }
 
-  return res.end(authenticated ? presentation(route) : passwordForm());
+  if (!authenticated) return res.end(passwordForm());
+  if (req.method === 'GET') await capturePageview();
+  return res.end(presentation(route));
 }
