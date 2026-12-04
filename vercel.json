@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/daniel-stowe.js": {
+      "includeFiles": "private/daniel-stowe/*.webp"
+    }
+  },
   "rewrites": [
     {
       "source": "/daniel-stowe",

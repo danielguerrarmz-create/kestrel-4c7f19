@@ -1,4 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { presentation, presentationImages } from '../private/daniel-stowe/presentation.js';
 
 const route = '/daniel-stowe';
 const cookieName = '__Host-bower-daniel-stowe';
@@ -63,7 +66,7 @@ function passwordForm(error = '') {
     </form>`);
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -97,7 +100,17 @@ export default function handler(req, res) {
     return res.end();
   }
 
-  return res.end(hasSession(req, password)
-    ? page('<h1>Daniel Stowe</h1><p>Welcome. We’ll share more here soon.</p>')
-    : passwordForm());
+  const authenticated = hasSession(req, password);
+  const image = new URL(req.url ?? route, 'https://bowerbuild.org').searchParams.get('image');
+  if (image !== null) {
+    if (!authenticated || !presentationImages.has(image)) {
+      res.statusCode = 404;
+      return res.end();
+    }
+    res.setHeader('Content-Type', 'image/webp');
+    if (req.method === 'HEAD') return res.end();
+    return res.end(await readFile(join(process.cwd(), 'private', 'daniel-stowe', `${image}.webp`)));
+  }
+
+  return res.end(authenticated ? presentation(route) : passwordForm());
 }
