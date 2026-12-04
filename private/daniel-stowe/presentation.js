@@ -7,6 +7,7 @@ const images = {
   seasons: 'The same open-air pavilion in spring, summer, autumn, and winter',
   twilight: 'Warm light falling through a planted pavilion at dusk',
   collage: 'A collage of Bower concepts, from intimate garden shelters to large event structures',
+  'stowe-logo': 'Daniel Stowe Conservancy',
 };
 
 export const presentationImages = new Set(Object.keys(images));
@@ -30,12 +31,12 @@ export function presentation(route) {
     p { margin: 0; }
     a { color: inherit; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .cover { position: relative; display: grid; align-content: space-between; min-height: 92svh; isolation: isolate;
+    .cover { position: relative; display: grid; align-content: space-between; min-height: 100vh; min-height: 100dvh; isolation: isolate;
       padding: clamp(1.35rem, 5vw, 5rem); color: #fffdf3; background: #24352c; }
     .cover img, .cover::before { position: absolute; inset: 0; z-index: -2; }
     .cover img { object-position: 55% center; }
     .cover::before { content: ''; z-index: -1; background: linear-gradient(180deg, #14201889, transparent 33%, #111c14d9); }
-    .brand, .label, footer { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 650; }
+    .brand, .label { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 650; }
     .cover h1 { max-width: 12ch; margin: .65rem 0 1.75rem; }
     .cover a { display: inline-block; padding: .65rem 1rem; border: 1px solid #fffdf3a6; text-decoration: none; }
     .cover a:hover { background: #fffdf3; color: #223129; }
@@ -54,9 +55,12 @@ export function presentation(route) {
     .closing { background: #223129; color: #fffdf3; }
     .closing h2 { max-width: 20ch; padding: clamp(2rem, 6vw, 6rem) clamp(1.35rem, 5vw, 5rem); }
     .closing img { height: auto; }
-    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.5rem clamp(1.35rem, 5vw, 5rem); }
+    footer { display: flex; justify-content: center; align-items: center; gap: clamp(1.5rem, 7vw, 7rem);
+      padding: clamp(2.75rem, 8vw, 7rem) 1.35rem; background: #223129; }
+    footer img { width: clamp(4.5rem, 13vw, 9rem); height: auto; }
+    footer .bower-logo { width: clamp(7.25rem, 23vw, 16rem); filter: brightness(0) invert(1); }
     @media (max-width: 640px) {
-      .cover { min-height: 86svh; }
+      .cover img { object-position: 46% center; }
       .scales .wide img { aspect-ratio: 1.15; }
       .pair, .scales { grid-template-columns: 1fr; }
       .pair img { aspect-ratio: 1.45; }
@@ -65,7 +69,7 @@ export function presentation(route) {
   </style>
 </head>
 <body>
-  <main id="top">
+  <main>
     <header class="cover">
       ${photo('orchard', true)}
       <p class="brand">Bower × Daniel Stowe Conservancy</p>
@@ -97,7 +101,10 @@ export function presentation(route) {
       ${photo('collage')}
     </section>
   </main>
-  <footer><span>Bower · Concept renderings</span><a href="#top">Back to top ↑</a></footer>
+  <footer>
+    <img class="bower-logo" src="/assets/brand/bower-logo-evergreen-horizontal-transparent.png" alt="Bower" loading="lazy">
+    ${photo('stowe-logo')}
+  </footer>
 </body>
 </html>`;
 }
