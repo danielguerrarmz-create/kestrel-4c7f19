@@ -1,5 +1,6 @@
 const images = {
   orchard: 'A timber pavilion at the end of a curving garden path',
+  gateway: 'A flowering timber arch opening onto a garden path',
   pavilion: 'A small planted pavilion with seating beside a family on the lawn',
   gathering: 'An audience gathered beneath a flowering timber canopy',
   garden: 'A quiet garden path through planted timber arches',
@@ -43,7 +44,7 @@ export function presentation(route) {
     .sequence { width: min(100%, 100rem); margin: auto; padding: clamp(1.35rem, 5vw, 5rem); }
     .sequence section + section { margin-top: clamp(3.5rem, 9vw, 9rem); }
     .sequence h2 { margin: 0 0 1.1rem; }
-    .scales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 1.7vw, 1.5rem); }
+    .scales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.65rem, 1.7vw, 1.5rem); }
     figure { margin: 0; }
     figcaption { margin-top: .45rem; font-size: .85rem; }
     .scales img { aspect-ratio: 1.55; height: auto; }
@@ -87,6 +88,7 @@ export function presentation(route) {
       <section aria-labelledby="scale-heading">
         <h2 id="scale-heading">From a quiet seat to a full audience.</h2>
         <div class="scales">
+          <figure>${photo('gateway')}<figcaption>Garden gateway</figcaption></figure>
           <figure>${photo('garden')}<figcaption>Garden shelter</figcaption></figure>
           <figure>${photo('pavilion')}<figcaption>Small pavilion</figcaption></figure>
           <figure class="wide">${photo('gathering')}<figcaption>Open-air performance venue</figcaption></figure>
