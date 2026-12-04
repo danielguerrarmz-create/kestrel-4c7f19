@@ -113,7 +113,7 @@ export function presentation(route) {
       ${photo('stowe-logo')}
     </div>
     <h2>What starts at Stowe?</h2>
-    <a class="footer-cta" href="mailto:contact@bowerbuild.org?subject=Daniel%20Stowe%20Conservancy">Let’s build it together</a>
+    <a class="footer-cta" href="/contact">Let’s build it together</a>
   </footer>
 </body>
 </html>`;
