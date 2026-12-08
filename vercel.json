@@ -7,14 +7,6 @@
   },
   "rewrites": [
     {
-      "source": "/how-we-build/robotic-timber",
-      "destination": "/how-we-build/robotic-timber/index.html"
-    },
-    {
-      "source": "/how-we-build/robotic-timber/",
-      "destination": "/how-we-build/robotic-timber/index.html"
-    },
-    {
       "source": "/daniel-stowe",
       "destination": "/api/daniel-stowe"
     },
@@ -95,7 +87,7 @@
       "destination": "/designx/index.html"
     },
     {
-      "source": "/((?!HAX(?:/|$)|designx(?:/|$)|how-we-build/robotic-timber(?:/|$)|cre-retail(?:/|$)|api/|_vercel/|assets/|agent/|hero/|fonts/|bimi/|favicon\\.svg|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!HAX(?:/|$)|designx(?:/|$)|cre-retail(?:/|$)|api/|_vercel/|assets/|agent/|hero/|fonts/|bimi/|favicon\\.svg|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
