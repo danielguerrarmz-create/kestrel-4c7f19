@@ -1,0 +1,33 @@
+KUKA KR 210 R2700-2 visual model
+
+Source: kuka-ros/kuka_robot_descriptions at 5ddbc41ce8726fd680bcc19562d78bcabfbdf96d
+https://github.com/kuka-ros/kuka_robot_descriptions/tree/5ddbc41ce8726fd680bcc19562d78bcabfbdf96d/kuka_quantec_support
+
+The seven visual STL meshes and joint frames from kr210_r2700_2_macro.xacro
+were converted to glTF. This version uses decimated meshes, new display materials
+and named pivots for posing. It retains the source model's scale and Z-up frame.
+
+The upstream model is distributed under the Apache License, Version 2.0.
+See LICENSE.txt in this directory.
+
+The spindle, tool movement, timber, rail and fixtures are illustrative additions
+for the Bower workshop study.
+
+bower-workshop-motion.glb and bower-workshop-vaulted.glb use the geometry and
+animated rail, base, shoulder, elbow and spindle from the milling films.
+The vaulted workshop adds glulam arches, a wrought-iron railing and a framed
+Bower image from the site's planted canopy study. The finished ribs are
+separate meshes with machined pockets. The robot's ivory and evergreen finish
+is a concept treatment.
+
+bower-workshop-continuous-stock.glb shares the film's continuous ash rib mesh.
+The cutter lowers the stock surface in each pocket while the outside faces and
+grain continue along the full length of the rib. The 3D study shows the full
+time-compressed sequence. The film edits it for length.
+
+The 40 mm long-reach router feeds lengthwise before tracing each pocket's
+shoulders. Its proportions are based on the long Leitz HeliCut Monoblock.
+Reference: https://shop.leitz.org/en_gb/roughing-finishing-router-cutter-in-turnblade-design-helicut-monoblock-1040563.html
+
+The custom hold-downs use the mechanism of a bottom-flange hydraulic swing clamp.
+Reference: https://vektek.com/download-data/parts%20lists/en-us/pl/pl1460.pdf
