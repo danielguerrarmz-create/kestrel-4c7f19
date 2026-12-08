@@ -84,6 +84,19 @@ describe('the standalone presentation document', () => {
     }
   });
 
+  it('serves the HAX deck and its print view as a standalone document', () => {
+    const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+    for (const pathname of ['/HAX', '/HAX/']) {
+      expect(designxDocumentUrl(pathname)).toBe('/HAX/index.html');
+      expect(designxDocumentUrl(pathname + '?print=1')).toBe('/HAX/index.html?print=1');
+      expect(config.rewrites).toContainEqual({ source: pathname, destination: '/HAX/index.html' });
+      expect(isDesignxDocumentPath(pathname)).toBe(true);
+    }
+    expect(designxDocumentUrl('/HAX/v10/deck.js')).toBeNull();
+    expect(isDesignxDocumentPath('/HAX/v10/deck.js')).toBe(true);
+    expect(isDesignxDocumentPath('/HAX-other')).toBe(false);
+  });
+
   it('never rewrites presentation media or unrelated routes to HTML', () => {
     for (const url of ['/designx/deck.js', '/designx/assets/cover.webp', '/designx/index.html', '/designx/2/editorial.css', '/designx/2/index.html', '/designx/3/editorial.css', '/designx/3/index.html', '/designx/20', '/designx/30', '/designx/2/pdf', '/designx/3/pdf', '/designx/pdf', '/designx/pdf/', '/designx-other', '/', '/gallery']) {
       expect(designxDocumentUrl(url), url).toBeNull();

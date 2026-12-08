@@ -79,6 +79,14 @@
       "destination": "/designx/downloads/Bower_DesignX_Buildings_That_Grow.pdf"
     },
     {
+      "source": "/HAX",
+      "destination": "/HAX/index.html"
+    },
+    {
+      "source": "/HAX/",
+      "destination": "/HAX/index.html"
+    },
+    {
       "source": "/designx",
       "destination": "/designx/index.html"
     },
@@ -87,7 +95,7 @@
       "destination": "/designx/index.html"
     },
     {
-      "source": "/((?!designx(?:/|$)|how-we-build/robotic-timber(?:/|$)|cre-retail(?:/|$)|api/|_vercel/|assets/|agent/|hero/|fonts/|bimi/|favicon\\.svg|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!HAX(?:/|$)|designx(?:/|$)|how-we-build/robotic-timber(?:/|$)|cre-retail(?:/|$)|api/|_vercel/|assets/|agent/|hero/|fonts/|bimi/|favicon\\.svg|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
@@ -185,6 +193,24 @@
         {
           "key": "Content-Disposition",
           "value": "inline; filename=\"Bower_DesignX_Buildings_That_Grow.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/HAX",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/HAX/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

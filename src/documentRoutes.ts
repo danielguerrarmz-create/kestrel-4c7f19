@@ -1,5 +1,6 @@
 /** Standalone documents have their own HTML and must bypass the marketing SPA. */
 export const DESIGNX_ROOT = '/designx';
+const HAX_ROOT = '/HAX';
 export const CRE_RETAIL_ROOT = '/cre-retail';
 export const DESIGNX_PDF_ASSET = '/designx/downloads/Bower_DesignX_Buildings_That_Grow.pdf';
 export const DESIGNX_V3_PDF_ASSET = '/designx/3/downloads/Bower_DesignX_Buildings_That_Grow_03.pdf';
@@ -9,7 +10,7 @@ export const DESIGNX_V7_PDF_ASSET = '/designx/v7/downloads/Bower_DesignX_Buildin
 export const DESIGNX_RETAIL_PDF_ASSET = '/designx/retail/downloads/Bower_CRE_Retail.pdf';
 
 export function isDesignxDocumentPath(pathname: string): boolean {
-  return [DESIGNX_ROOT, CRE_RETAIL_ROOT].some(root => pathname === root || pathname.startsWith(`${root}/`));
+  return [DESIGNX_ROOT, HAX_ROOT, CRE_RETAIL_ROOT].some(root => pathname === root || pathname.startsWith(`${root}/`));
 }
 
 /** Vite's public directory needs an explicit index document at the extensionless URL. */
@@ -19,7 +20,7 @@ export function designxDocumentUrl(requestUrl: string): string | null {
   if (pathname === CRE_RETAIL_ROOT || pathname === `${CRE_RETAIL_ROOT}/`) {
     return `${DESIGNX_ROOT}/retail/index.html${queryIndex === -1 ? '' : requestUrl.slice(queryIndex)}`;
   }
-  const documentRoot = [DESIGNX_ROOT, `${DESIGNX_ROOT}/v8`, `${DESIGNX_ROOT}/v10`, `${DESIGNX_ROOT}/retail`]
+  const documentRoot = [DESIGNX_ROOT, HAX_ROOT, `${DESIGNX_ROOT}/v8`, `${DESIGNX_ROOT}/v10`, `${DESIGNX_ROOT}/retail`]
     .find(root => pathname === root || pathname === `${root}/`);
   if (!documentRoot) return null;
   return `${documentRoot}/index.html${queryIndex === -1 ? '' : requestUrl.slice(queryIndex)}`;

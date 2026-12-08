@@ -1,0 +1,5 @@
+.designx-v8 .v8-learning-consolidated .v7flow-phase{display:block;font-size:22px}
+/* Keep the diagram as the complete visible explanation, including in print. */
+.designx-v8 .v8-learning-consolidated .v7flow-readout,
+.designx-v8 .v8-learning-consolidated .v7flow-status,
+.designx-v8 .v8-learning-consolidated .v7flow-print-summary{display:none!important}
